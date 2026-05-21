@@ -1,0 +1,24 @@
+services:
+  train:
+    build:
+      context: .
+      dockerfile: train/Dockerfile
+    volumes:
+      - ./models:/models
+
+  deploy:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile
+    volumes:
+      - ./models:/models
+    ports:
+      - "5000:5000"
+
+  jupyter:
+    image: jupyter/scipy-notebook
+    ports:
+      - "8888:8888"
+    volumes:
+      - .:/home/jovyan/work
+    command: start-notebook.sh --NotebookApp.token=''
